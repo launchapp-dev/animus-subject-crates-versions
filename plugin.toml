@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-crates-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "crates.io versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-crates-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "crates.version/list",
+  "crates.version/get",
+  "crates.version/schema",
+  "health/check",
+]
+subject_kinds = ["crates.version"]
+
+[[env]]
+key = "CRATES_CRATE"
+description = "crates.io crate name."
+required = true
+
+[[env]]
+key = "CRATES_INDEX_URL"
+description = "Optional crates.io sparse index base URL. Defaults to https://index.crates.io."
+required = false
+
+[[env]]
+key = "CRATES_VERSION"
+description = "Optional local crate version filter."
+required = false
+
+[[env]]
+key = "CRATES_YANKED"
+description = "Optional local yanked filter, true or false."
+required = false
+
+[[env]]
+key = "CRATES_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
